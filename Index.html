@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IB Dojo — Ton espace de révision IBDP TZ2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0D14;
+    --surface: #12151F;
+    --surface2: #1A1E2E;
+    --border: #232840;
+    --blue: #3B82F6;
+    --blue-dim: #1E3A5F;
+    --green: #10B981;
+    --green-dim: #0D3325;
+    --gold: #F59E0B;
+    --gold-dim: #3D2A00;
+    --pink: #EC4899;
+    --purple: #8B5CF6;
+    --red: #EF4444;
+    --text: #E2E8F0;
+    --text-muted: #64748B;
+    --text-dim: #94A3B8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .logo {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* Countdown widget */
+  .countdown-widget {
+    margin: 14px 12px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, #1E3A5F 0%, #1A1130 100%);
+    border: 1px solid #2563EB44;
+    border-radius: 10px;
+  }
+
+  .countdown-label {
+    font-size: 10px;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .countdown-days {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .countdown-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* Nav sections */
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 14px 20px 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    cursor: pointer;
+    border-radius: 0;
+    transition: all 0.15s;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--text-dim);
+    border-left: 3px solid transparent;
+    position: relative;
+  }
+
+  .nav-item:hover {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  .nav-item.active {
+    color: var(--text);
+    background: var(--surface2);
+  }
+
+  .nav-item .nav-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .nav-item .badge {
+    margin-left: auto;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .hl-badge { background: #7C3AED22; color: #A78BFA; border: 1px solid #7C3AED44; }
+  .sl-badge { background: #0D3325; color: #34D399; border: 1px solid #10B98144; }
+
+  /* Subject colors */
+  .math { --c: #3B82F6; } .math .nav-icon { background: #1E3A5F; color: #60A5FA; }
+  .ses  { --c: #10B981; } .ses  .nav-icon { background: #0D3325; color: #34D399; }
+  .fran { --c: #EC4899; } .fran .nav-icon { background: #3B0D24; color: #F472B6; }
+  .eng  { --c: #F59E0B; } .eng  .nav-icon { background: #3D2A00; color: #FCD34D; }
+  .hist { --c: #EF4444; } .hist .nav-icon { background: #3B0D0D; color: #FC8181; }
+  .bm   { --c: #8B5CF6; } .bm   .nav-icon { background: #1E1130; color: #A78BFA; }
+
+  .nav-item.active { border-left-color: var(--c, var(--blue)); }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ── MAIN ── */
+  #main {
+    flex: 1;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+
+  /* Subject header */
+  .subject-header {
+    padding: 36px 40px 24px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .subject-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 50%, var(--accent-dim, #1E3A5F) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .subject-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent, var(--blue));
+    margin-bottom: 8px;
+  }
+
+  .subject-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  .subject-meta {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .meta-chip {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid;
+    font-weight: 500;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    padding: 0 40px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    gap: 0;
+  }
+
+  .tab {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .tab:hover { color: var(--text-dim); }
+  .tab.active { color: var(--text); border-bottom-color: var(--accent, var(--blue)); }
+
+  /* Content area */
+  .content {
+    padding: 32px 40px;
+    max-width: 1000px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-body {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .card-body ul { padding-left: 18px; }
+  .card-body li { margin-bottom: 5px; }
+  .card-body strong { color: var(--text); }
+
+  /* Grid layouts */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  /* Method cards */
+  .method-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .method-header {
+    padding: 16px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .method-number {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: var(--accent-dim, var(--blue-dim));
+    color: var(--accent, var(--blue));
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .method-title { font-weight: 600; font-size: 14px; color: #fff; }
+  .method-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+  .method-body { padding: 16px 20px; font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+
+  /* Step list */
+  .step-list { counter-reset: steps; }
+  .step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    counter-increment: steps;
+  }
+
+  .step-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--accent-dim, var(--blue-dim));
+    color: var(--accent, var(--blue));
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  .step-text { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .step-text strong { color: var(--text); }
+
+  /* Quiz / Practice */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+
+  .quiz-q {
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+
+  .quiz-option {
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--text-dim);
+    transition: all 0.15s;
+    text-align: left;
+    background: var(--surface2);
+  }
+
+  .quiz-option:hover { border-color: var(--accent, var(--blue)); color: var(--text); }
+  .quiz-option.correct { border-color: var(--green) !important; background: var(--green-dim) !important; color: #fff !important; }
+  .quiz-option.wrong { border-color: var(--red) !important; background: #3B0D0D !important; color: #fff !important; }
+
+  .quiz-feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct { background: var(--green-dim); border: 1px solid #10B98144; color: #6EE7B7; }
+  .quiz-feedback.wrong { background: #3B0D0D; border: 1px solid #EF444444; color: #FCA5A5; }
+
+  /* Flashcard */
+  .flashcard-container {
+    perspective: 1000px;
+    margin-bottom: 20px;
+    cursor: pointer;
+  }
+
+  .flashcard {
+    width: 100%; min-height: 180px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+  }
+
+  .flashcard.flipped { transform: rotateY(180deg); }
+
+  .flashcard-face {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 180px;
+  }
+
+  .flashcard-front {
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .flashcard-back {
+    background: var(--surface2);
+    border: 1px solid var(--accent, var(--blue));
+    transform: rotateY(180deg);
+  }
+
+  .flashcard-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .flashcard-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.4;
+  }
+
+  .flashcard-answer {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .flashcard-hint { margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+
+  .flashcard-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+
+  .btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-dim);
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn:hover { background: var(--surface2); color: var(--text); border-color: var(--text-muted); }
+
+  .btn-primary {
+    background: var(--accent, var(--blue));
+    border-color: var(--accent, var(--blue));
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  /* Formula box */
+  .formula-box {
+    background: #0A0C18;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent, var(--blue));
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 10px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #93C5FD;
+    line-height: 1.8;
+  }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -20px; top: 4px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent, var(--blue));
+    border: 2px solid var(--bg);
+  }
+
+  .timeline-date {
+    font-size: 11px;
+    color: var(--accent, var(--blue));
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 3px;
+  }
+
+  .timeline-content { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .timeline-content strong { color: var(--text); }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 500;
+    margin: 2px;
+  }
+
+  .home-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+
+  .home-subject-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .home-subject-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--c, var(--blue));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s;
+  }
+
+  .home-subject-card:hover { border-color: var(--c, var(--blue))44; transform: translateY(-2px); }
+  .home-subject-card:hover::after { transform: scaleX(1); }
+
+  .home-subject-icon { font-size: 28px; margin-bottom: 10px; }
+  .home-subject-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: #fff; margin-bottom: 4px; }
+  .home-subject-level { font-size: 11px; color: var(--text-muted); }
+
+  .tip-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .tip-box strong { color: var(--gold); }
+
+  /* Stat bar */
+  .stat-bar { margin-bottom: 14px; }
+  .stat-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-dim); margin-bottom: 5px; }
+  .stat-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .stat-fill { height: 100%; border-radius: 3px; background: var(--accent, var(--blue)); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    #sidebar { display: none; }
+    .content { padding: 20px; }
+    .subject-header { padding: 24px 20px; }
+    .tabs { padding: 0 20px; overflow-x: auto; }
+    .grid-2, .grid-3, .home-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+    margin-top: 28px;
+  }
+
+  .section-title:first-child { margin-top: 0; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px;
+  }
+
+  /* Animated dots */
+  @keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+  .live-dot { width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="logo">
+    <div class="logo-title">IB Dojo 🥋</div>
+    <div class="logo-sub">IBDP · TZ2 · May 2026</div>
+  </div>
+
+  <div class="countdown-widget">
+    <div class="countdown-label">⏱ Exams dans</div>
+    <div class="countdown-days" id="countdown-num">—</div>
+    <div class="countdown-sub" id="countdown-sub">jours restants</div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="nav-section-label">Accueil</div>
+  <div class="nav-item active" onclick="showPage('home')" style="--c:#3B82F6">
+    <div class="nav-icon" style="background:#1E3A5F;color:#60A5FA">🏠</div>
+    Tableau de bord
+  </div>
+  <div class="nav-item" onclick="showPage('tools')" style="--c:#F59E0B">
+    <div class="nav-icon" style="background:#3D2A00;color:#FCD34D">🛠</div>
+    Outils & Timer
+  </div>
+
+  <div class="nav-section-label">Matières</div>
+
+  <div class="nav-item math" onclick="showPage('math')">
+    <div class="nav-icon">∑</div>
+    Math AA
+    <span class="badge sl-badge">SL</span>
+  </div>
+  <div class="nav-item ses" onclick="showPage('ses')">
+    <div class="nav-icon">🌍</div>
+    SES
+    <span class="badge sl-badge">SL</span>
+  </div>
+  <div class="nav-item fran" onclick="showPage('fran')">
+    <div class="nav-icon">✍</div>
+    Français A
+    <span class="badge hl-badge">HL</span>
+  </div>
+  <div class="nav-item eng" onclick="showPage('eng')">
+    <div class="nav-icon">🇬🇧</div>
+    English B
+    <span class="badge hl-badge">HL</span>
+  </div>
+  <div class="nav-item hist" onclick="showPage('hist')">
+    <div class="nav-icon">⚔</div>
+    Histoire
+    <span class="badge sl-badge">SL</span>
+  </div>
+  <div class="nav-item bm" onclick="showPage('bm')">
+    <div class="nav-icon">📊</div>
+    Business Mgt
+    <span class="badge hl-badge">HL</span>
+  </div>
+
+  <div class="nav-section-label">Extras</div>
+  <div class="nav-item" onclick="showPage('tok')" style="--c:#8B5CF6">
+    <div class="nav-icon" style="background:#1E1130;color:#A78BFA">💡</div>
+    TOK & EE Tips
+  </div>
+
+  <div class="sidebar-footer">
+    Programme IBDP · TZ2<br>
+    <span class="live-dot"></span> Mis à jour Mai 2025
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+<!-- ═══════════════════════════════════ HOME ═══════════════════════════════════ -->
+<div id="page-home" class="page">
+  <div class="subject-header" style="--accent:#3B82F6;--accent-dim:#1E3A5F">
+    <div class="subject-eyebrow">IBDP TZ2 · May Session</div>
+    <div class="subject-title">Bienvenue sur IB Dojo 🥋</div>
+    <div class="subject-meta">
+      <span class="meta-chip" style="border-color:#3B82F644;color:#60A5FA;background:#1E3A5F22">6 matières</span>
+      <span class="meta-chip" style="border-color:#10B98144;color:#34D399;background:#0D332522">TZ2</span>
+      <span class="meta-chip" style="border-color:#F59E0B44;color:#FCD34D;background:#3D2A0022">May 2026</span>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="section-title">Tes matières</div>
+    <div class="home-grid">
+      <div class="home-subject-card math" onclick="showPage('math')" style="--c:#3B82F6">
+        <div class="home-subject-icon">∑</div>
+        <div class="home-subject-name">Mathématiques AA</div>
+        <div class="home-subject-level">SL · Analyse & Approches</div>
+      </div>
+      <div class="home-subject-card ses" onclick="showPage('ses')" style="--c:#10B981">
+        <div class="home-subject-icon">🌍</div>
+        <div class="home-subject-name">SES</div>
+        <div class="home-subject-level">SL · Systèmes Env. & Société</div>
+      </div>
+      <div class="home-subject-card fran" onclick="showPage('fran')" style="--c:#EC4899">
+        <div class="home-subject-icon">✍</div>
+        <div class="home-subject-name">Français A</div>
+        <div class="home-subject-level">HL · Langue & Littérature</div>
+      </div>
+      <div class="home-subject-card eng" onclick="showPage('eng')" style="--c:#F59E0B">
+        <div class="home-subject-icon">🇬🇧</div>
+        <div class="home-subject-name">English B</div>
+        <div class="home-subject-level">HL · Language Acquisition</div>
+      </div>
+      <div class="home-subject-card hist" onclick="showPage('hist')" style="--c:#EF4444">
+        <div class="home-subject-icon">⚔</div>
+        <div class="home-subject-name">Histoire</div>
+        <div class="home-subject-level">SL · Programme IBDP</div>
+      </div>
+      <div class="home-subject-card bm" onclick="showPage('bm')" style="--c:#8B5CF6">
+        <div class="home-subject-icon">📊</div>
+        <div class="home-subject-name">Business Management</div>
+        <div class="home-subject-level">HL · Programme complet</div>
+      </div>
+    </div>
+
+    <div class="section-title">Rappels importants</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">📅 Structure des examens TZ2</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Mai 2026</strong> — session principale TZ2</li>
+            <li><strong>HL</strong> — 3 papers par matière</li>
+            <li><strong>SL</strong> — 2 papers par matière</li>
+            <li>TOK Exhibition + Essay = 10% du total</li>
+            <li>EE = 75% des points CAS</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🎯 Stratégie de révision</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Active recall</strong> > lecture passive</li>
+            <li>Pratique des <strong>past papers</strong> par blocs de 45min</li>
+            <li>Réviser les <strong>markschemes</strong> après chaque exercice</li>
+            <li>Une matière par session, pas tout à la fois</li>
+            <li>Pause toutes les 50 min (technique Pomodoro)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>💡 Conseil IB :</strong> Les examinateurs utilisent des markschemes très précis. Apprendre les <em>mots-clés</em> de chaque matière (analyse, évalue, discute, examine…) et comprendre leur différence en termes de profondeur attendue est essentiel pour maximiser tes points.
+    </div>
+
+    <div class="section-title">Terminologie des verbes d'examen</div>
+    <div class="card">
+      <div class="card-body">
+        <div class="grid-2">
+          <div>
+            <div style="margin-bottom:8px"><span class="tag" style="background:#1E3A5F;color:#60A5FA">Définir</span> — Donner une définition précise</div>
+            <div style="margin-bottom:8px"><span class="tag" style="background:#0D3325;color:#34D399">Expliquer</span> — Donner les raisons ou causes</div>
+            <div style="margin-bottom:8px"><span class="tag" style="background:#3B0D24;color:#F472B6">Analyser</span> — Décomposer en éléments</div>
+            <div style="margin-bottom:8px"><span class="tag" style="background:#3D2A00;color:#FCD34D">Discuter</span> — Arguments pour ET contre</div>
+          </div>
+          <div>
+            <div style="margin-bottom:8px"><span class="tag" style="background:#3B0D0D;color:#FC8181">Évaluer</span> — Peser avantages/limites + jugement</div>
+            <div style="margin-bottom:8px"><span class="tag" style="background:#1E1130;color:#A78BFA">Examiner</span> — Considérer attentivement</div>
+            <div style="margin-bottom:8px"><span class="tag" style="background:#1A1E2E;color:#94A3B8">Comparer</span> — Similitudes ET différences</div>
+            <div style="margin-bottom:8px"><span class="tag" style="background:#1A1E2E;color:#94A3B8">Justifier</span> — Fournir des preuves/raisons</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ MATH ═══════════════════════════════════ -->
+<div id="page-math" class="page" style="display:none">
+  <div class="subject-header" style="--accent:#3B82F6;--accent-dim:#1E3A5F">
+    <div class="subject-eyebrow">GROUPE 5 · SL</div>
+    <div class="subject-title">Mathématiques AA SL</div>
+    <div class="subject-meta">
+      <span class="meta-chip" style="border-color:#3B82F644;color:#60A5FA;background:#1E3A5F22">Analyse & Approches</span>
+      <span class="meta-chip" style="border-color:#3B82F644;color:#60A5FA;background:#1E3A5F22">Paper 1 + Paper 2</span>
+      <span class="meta-chip" style="border-color:#10B98144;color:#34D399;background:#0D332522">GDC autorisé P2</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs-math" style="--accent:#3B82F6">
+    <div class="tab active" onclick="showTab('math','cours')">📚 Cours</div>
+    <div class="tab" onclick="showTab('math','methodes')">📐 Méthodes</div>
+    <div class="tab" onclick="showTab('math','pratique')">✏️ Pratique</div>
+    <div class="tab" onclick="showTab('math','flashcards')">🃏 Flashcards</div>
+  </div>
+
+  <div class="content">
+    <!-- COURS -->
+    <div class="tab-panel active" id="math-cours">
+      <div class="section-title">Programme Math AA SL</div>
+
+      <div class="card">
+        <div class="card-title">📗 Topic 1 — Algèbre</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Suites arithmétiques :</strong> uₙ = u₁ + (n−1)d, Sₙ = n/2(2u₁+(n−1)d)</li>
+            <li><strong>Suites géométriques :</strong> uₙ = u₁·rⁿ⁻¹, Sₙ = u₁(1−rⁿ)/(1−r), S∞ = u₁/(1−r) si |r|&lt;1</li>
+            <li><strong>Binôme de Newton :</strong> (a+b)ⁿ = Σ C(n,k)·aⁿ⁻ᵏ·bᵏ</li>
+            <li><strong>Logarithmes :</strong> loga(xy)=loga x+loga y, loga(xⁿ)=n loga x, changement de base</li>
+          </ul>
+          <div class="formula-box">
+            u_n = u_1 + (n-1)d    [arithmétique]
+u_n = u_1 · r^(n-1)  [géométrique]
+C(n,k) = n! / (k!(n-k)!)
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📗 Topic 2 — Fonctions</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Fonctions & graphes :</strong> domaine, image, transformations (translation, réflexion, dilation)</li>
+            <li><strong>Quadratiques :</strong> forme vertex y=a(x−h)²+k, discriminant Δ=b²−4ac</li>
+            <li><strong>Inverse & composées :</strong> f∘g(x), f⁻¹(x), symétrie par rapport à y=x</li>
+            <li><strong>Fonctions rationnelles :</strong> asymptotes verticales, horizontales, obliques</li>
+            <li><strong>Exponentielle/Logarithme :</strong> f(x)=aᵏˣ, croissance/décroissance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📗 Topic 3 — Trigonométrie</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Cercle unité :</strong> sin, cos, tan — valeurs exactes (0, π/6, π/4, π/3, π/2)</li>
+            <li><strong>Identités :</strong> sin²θ + cos²θ = 1, tan θ = sin θ/cos θ</li>
+            <li><strong>Règle des sinus & cosinus :</strong> a/sinA = b/sinB | c²=a²+b²−2ab·cosC</li>
+            <li><strong>Aire du triangle :</strong> A = ½ab·sinC</li>
+            <li><strong>Graphes trig :</strong> amplitude, période, phase</li>
+          </ul>
+          <div class="formula-box">
+sin²θ + cos²θ = 1
+tan θ = sin θ / cos θ
+Règle des cosinus : c² = a² + b² - 2ab·cos(C)
+Aire = ½·a·b·sin(C)
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📗 Topic 5 — Calcul différentiel & intégral</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Dérivées :</strong> règle puissance, produit, quotient, chaîne</li>
+            <li><strong>Applications :</strong> tangentes, extrema, optimisation, cinématique</li>
+            <li><strong>Intégration :</strong> primitives, intégrale définie, aire entre courbes</li>
+            <li><strong>Kinématique :</strong> v=s', a=v', déplacement vs distance</li>
+          </ul>
+          <div class="formula-box">
+d/dx[xⁿ] = n·xⁿ⁻¹
+d/dx[eˣ] = eˣ  |  d/dx[ln x] = 1/x
+d/dx[sin x] = cos x  |  d/dx[cos x] = -sin x
+∫xⁿ dx = xⁿ⁺¹/(n+1) + C
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📗 Topic 4 — Statistiques & Probabilités</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Statistiques descriptives :</strong> moyenne, médiane, mode, écart-type, IQR</li>
+            <li><strong>Probabilité :</strong> P(A∪B) = P(A)+P(B)−P(A∩B), événements indépendants</li>
+            <li><strong>Loi binomiale :</strong> X~B(n,p), P(X=k) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ</li>
+            <li><strong>Loi normale :</strong> X~N(μ,σ²), standardisation, GDC pour les calculs</li>
+            <li><strong>Corrélation & régression :</strong> coefficient r, droite y=ax+b</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- METHODES -->
+    <div class="tab-panel" id="math-methodes">
+      <div class="section-title">Méthodes par Paper</div>
+
+      <div class="method-card" style="--accent:#3B82F6;--accent-dim:#1E3A5F">
+        <div class="method-header">
+          <div class="method-number">P1</div>
+          <div>
+            <div class="method-title">Paper 1 — Sans calculatrice</div>
+            <div class="method-subtitle">90 min · 80 pts · Réponses exactes exigées</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Lis la question entière</strong> avant d'écrire quoi que ce soit. Repère les mots-clés (exact, hence, show that).</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Show that</strong> : tu dois atteindre exactement le résultat donné. Ne commence pas par le résultat !</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Hence</strong> : utilise obligatoirement le résultat de la partie précédente.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Laisse des <strong>fractions exactes</strong> : ne convertis pas en décimaux. Exemples : √2/2, ln3, π/4.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">Si tu es bloqué, <strong>montre ta démarche</strong> pour obtenir des points de méthode (M marks).</div></div>
+          </div>
+          <div class="tip-box"><strong>⚠️ Erreur classique :</strong> Arrondir les résultats intermédiaires. Sur P1, tout doit rester exact jusqu'à la fin.</div>
+        </div>
+      </div>
+
+      <div class="method-card" style="--accent:#10B981;--accent-dim:#0D3325">
+        <div class="method-header">
+          <div class="method-number" style="background:#0D3325;color:#34D399">P2</div>
+          <div>
+            <div class="method-title">Paper 2 — Avec GDC (calculatrice graphique)</div>
+            <div class="method-subtitle">90 min · 80 pts · Résultats à 3 chiffres significatifs</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text"><strong>3 chiffres significatifs</strong> pour toutes les réponses finales sauf indication contraire.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Utilise la GDC pour : <strong>résoudre des équations, trouver des zéros, calculer des intégrales, stats</strong>.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Sur les graphiques : dessine TOUJOURS les axes, étiquette les points importants, montre les asymptotes.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Stats :</strong> note toutes les données dans la GDC, vérifie le type de loi (binomiale vs normale).</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">Pour les problèmes d'optimisation : dérive, égale à zéro, vérifie avec le test de la dérivée seconde.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🏆 Points souvent perdus — à éviter absolument</div>
+        <div class="card-body">
+          <ul>
+            <li>Oublier la <strong>constante C</strong> dans les primitives</li>
+            <li>Ne pas vérifier le <strong>domaine de définition</strong> des solutions</li>
+            <li>Confondre <strong>déplacement et distance</strong> en cinématique</li>
+            <li>Oublier les <strong>deux solutions</strong> d'une équation trigonométrique</li>
+            <li>Ne pas factoriser avant d'annuler dans les fractions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRATIQUE -->
+    <div class="tab-panel" id="math-pratique">
+      <div class="section-title">Questions de pratique</div>
+      <div id="math-quiz"></div>
+    </div>
+
+    <!-- FLASHCARDS -->
+    <div class="tab-panel" id="math-flashcards">
+      <div class="section-title">Flashcards — Formules essentielles</div>
+      <div class="flashcard-container" onclick="flipCard('math')">
+        <div class="flashcard" id="flashcard-math">
+          <div class="flashcard-face flashcard-front">
+            <div class="flashcard-label">Clique pour retourner</div>
+            <div class="flashcard-text" id="fc-math-q">Formule de la suite géométrique de terme général</div>
+          </div>
+          <div class="flashcard-face flashcard-back" style="--accent:#3B82F6">
+            <div class="flashcard-label">Réponse</div>
+            <div class="flashcard-answer" id="fc-math-a">uₙ = u₁ · r^(n-1)<br><br>où u₁ est le premier terme et r est la raison</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard-nav">
+        <button class="btn" onclick="prevCard('math')">← Précédent</button>
+        <span id="fc-math-counter" style="font-size:13px;color:var(--text-muted)">1 / 8</span>
+        <button class="btn" onclick="nextCard('math')">Suivant →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ SES ═══════════════════════════════════ -->
+<div id="page-ses" class="page" style="display:none">
+  <div class="subject-header" style="--accent:#10B981;--accent-dim:#0D3325">
+    <div class="subject-eyebrow">GROUPE 3/4 · SL</div>
+    <div class="subject-title">SES — Systèmes de l'Environnement et Société</div>
+    <div class="subject-meta">
+      <span class="meta-chip" style="border-color:#10B98144;color:#34D399;background:#0D332522">Transdisciplinaire</span>
+      <span class="meta-chip" style="border-color:#10B98144;color:#34D399;background:#0D332522">Paper 1 + Paper 2</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs-ses" style="--accent:#10B981">
+    <div class="tab active" onclick="showTab('ses','cours')">📚 Cours</div>
+    <div class="tab" onclick="showTab('ses','methodes')">📝 Méthodes</div>
+    <div class="tab" onclick="showTab('ses','pratique')">✏️ Pratique</div>
+    <div class="tab" onclick="showTab('ses','flashcards')">🃏 Flashcards</div>
+  </div>
+
+  <div class="content">
+    <div class="tab-panel active" id="ses-cours">
+      <div class="section-title">Thèmes du programme SES SL</div>
+
+      <div class="card">
+        <div class="card-title" style="color:#34D399">🔄 Thème 1 — Systèmes et modèles</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Systèmes ouverts/fermés/isolés :</strong> flux d'énergie et de matière</li>
+            <li><strong>Stocks et flux :</strong> réservoirs, entrées, sorties, rétroactions</li>
+            <li><strong>Rétroaction négative :</strong> stabilisatrice (thermostat)</li>
+            <li><strong>Rétroaction positive :</strong> amplificatrice (fonte des glaces → albédo)</li>
+            <li><strong>Résilience et résistance :</strong> capacité d'un système à résister/récupérer</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color:#34D399">🌿 Thème 2 — Ecosystèmes et écologie</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Niveaux trophiques :</strong> producteurs, consommateurs primaires/secondaires, décomposeurs</li>
+            <li><strong>Efficacité écologique :</strong> ~10% de l'énergie transférée entre niveaux</li>
+            <li><strong>Cycles biogéochimiques :</strong> carbone, azote, eau</li>
+            <li><strong>Succession :</strong> primaire et secondaire, climax communautaire</li>
+            <li><strong>Biodiversité :</strong> richesse spécifique, indice de Simpson</li>
+          </ul>
+          <div class="formula-box">
+Indice de Simpson : D = 1 - Σ(n/N)²
+Efficacité trophique : ~10% par niveau
+Productivité nette = Productivité brute - Respiration
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color:#34D399">🌡️ Thème 4 — Changement climatique</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Effet de serre naturel vs anthropique :</strong> CO₂, CH₄, N₂O, H₂O</li>
+            <li><strong>Rétroactions climatiques :</strong> glace/albédo, vapeur d'eau, méthane permafrost</li>
+            <li><strong>GIEC :</strong> scénarios RCP, projections de température</li>
+            <li><strong>Atténuation :</strong> énergies renouvelables, capture carbone, efficiency</li>
+            <li><strong>Adaptation :</strong> diguettes, variétés résistantes, migration</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color:#34D399">👥 Thème 5 — Population & Ressources</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Transition démographique :</strong> 4 phases, liens avec développement</li>
+            <li><strong>Empreinte écologique :</strong> biocapacité, overshoot global</li>
+            <li><strong>Eau douce :</strong> répartition, stress hydrique, gestion durable</li>
+            <li><strong>Sécurité alimentaire :</strong> révolution verte, agroécologie, pertes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="ses-methodes">
+      <div class="section-title">Méthodes SES</div>
+
+      <div class="method-card" style="--accent:#10B981;--accent-dim:#0D3325">
+        <div class="method-header">
+          <div class="method-number" style="background:#0D3325;color:#34D399">P1</div>
+          <div>
+            <div class="method-title">Paper 1 — Cas pratique (document-based)</div>
+            <div class="method-subtitle">1h · 35 pts · Avec ressources fournies</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Lis les ressources</strong> en premier : graphiques, données, textes. Surligne les informations-clés.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Pour les questions courtes : <strong>définis le concept</strong>, puis applique-le au cas.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Utilise le <strong>vocabulaire SES</strong> : flux, stock, rétroaction, résilience, seuil critique.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Référencie <strong>explicitement les ressources</strong> : "D'après la Figure 1, on observe que…"</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="method-card" style="--accent:#10B981;--accent-dim:#0D3325">
+        <div class="method-header">
+          <div class="method-number" style="background:#0D3325;color:#34D399">P2</div>
+          <div>
+            <div class="method-title">Paper 2 — Essai thématique (choix)</div>
+            <div class="method-subtitle">1h · 25 pts · 2 questions sur 4 chapitres</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Structure SEEC :</strong> Statement (affirmation) → Explanation (explication) → Evidence (preuve) → Connection (lien)</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Chaque paragraphe = <strong>un argument principal</strong> avec exemples réels (cas géographiques, espèces, pays)</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Montre que tu comprends <strong>différentes perspectives</strong> : locale, nationale, mondiale ; économique vs écologique</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Conclusion :</strong> synthèse et nuance. Évite les absolus — l'IB aime la complexité.</div></div>
+          </div>
+          <div class="tip-box"><strong>💡 Astuce :</strong> Connais 3-4 études de cas pour chaque grand thème : un exemple local, un mondial, un en voie de développement.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="ses-pratique">
+      <div class="section-title">Questions de pratique</div>
+      <div id="ses-quiz"></div>
+    </div>
+
+    <div class="tab-panel" id="ses-flashcards">
+      <div class="section-title">Flashcards SES</div>
+      <div class="flashcard-container" onclick="flipCard('ses')">
+        <div class="flashcard" id="flashcard-ses">
+          <div class="flashcard-face flashcard-front">
+            <div class="flashcard-label">Clique pour retourner</div>
+            <div class="flashcard-text" id="fc-ses-q">Qu'est-ce que la rétroaction positive ?</div>
+          </div>
+          <div class="flashcard-face flashcard-back" style="--accent:#10B981">
+            <div class="flashcard-label">Réponse</div>
+            <div class="flashcard-answer" id="fc-ses-a">Une rétroaction qui amplifie le changement initial dans le système. Ex: la fonte des glaces réduit l'albédo → plus d'absorption de chaleur → plus de fonte.</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard-nav">
+        <button class="btn" onclick="prevCard('ses')">← Précédent</button>
+        <span id="fc-ses-counter" style="font-size:13px;color:var(--text-muted)">1 / 8</span>
+        <button class="btn" onclick="nextCard('ses')">Suivant →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ FRANÇAIS ═══════════════════════════════════ -->
+<div id="page-fran" class="page" style="display:none">
+  <div class="subject-header" style="--accent:#EC4899;--accent-dim:#3B0D24">
+    <div class="subject-eyebrow">GROUPE 1 · HL</div>
+    <div class="subject-title">Français A — Langue & Littérature HL</div>
+    <div class="subject-meta">
+      <span class="meta-chip" style="border-color:#EC489944;color:#F472B6;background:#3B0D2422">Paper 1 · Paper 2 · HL Essay</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs-fran" style="--accent:#EC4899">
+    <div class="tab active" onclick="showTab('fran','cours')">📚 Cours</div>
+    <div class="tab" onclick="showTab('fran','methodes')">📝 Méthodes</div>
+    <div class="tab" onclick="showTab('fran','pratique')">✏️ Pratique</div>
+    <div class="tab" onclick="showTab('fran','flashcards')">🃏 Flashcards</div>
+  </div>
+
+  <div class="content">
+    <div class="tab-panel active" id="fran-cours">
+      <div class="section-title">Concepts clés du programme Français A HL</div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🔍 Concepts centraux</div>
+          <div class="card-body">
+            <ul>
+              <li><strong>Identité :</strong> construction du moi dans les textes</li>
+              <li><strong>Culture :</strong> valeurs, croyances, pratiques sociales</li>
+              <li><strong>Créativité :</strong> choix formels, style, innovation</li>
+              <li><strong>Communication :</strong> relation auteur/lecteur/contexte</li>
+              <li><strong>Transformation :</strong> évolution des textes et des lectures</li>
+              <li><strong>Représentation :</strong> comment le langage construit la réalité</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">🛠 Outils d'analyse littéraire</div>
+          <div class="card-body">
+            <ul>
+              <li><strong>Narration :</strong> point de vue, voix, focalisation</li>
+              <li><strong>Figures de style :</strong> métaphore, anaphore, ironie, oxymore</li>
+              <li><strong>Structure :</strong> chronologie, analepse, prolepse</li>
+              <li><strong>Contexte :</strong> historique, culturel, biographique</li>
+              <li><strong>Registre :</strong> lyrique, épique, comique, tragique</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📖 Types de textes littéraires étudiés</div>
+        <div class="card-body">
+          <div class="grid-2">
+            <ul>
+              <li><strong>Roman/Nouvelle</strong> — structure narrative, personnages</li>
+              <li><strong>Poésie</strong> — prosodie, images, sonorités</li>
+              <li><strong>Théâtre</strong> — dialogue, didascalies, dramaturgie</li>
+            </ul>
+            <ul>
+              <li><strong>Non-littéraire :</strong> articles, publicités, discours</li>
+              <li><strong>Médias :</strong> images, photographies, films</li>
+              <li><strong>Hybrides :</strong> journaux intimes, lettres</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="fran-methodes">
+      <div class="section-title">Méthodes par épreuve</div>
+
+      <div class="method-card" style="--accent:#EC4899;--accent-dim:#3B0D24">
+        <div class="method-header">
+          <div class="method-number" style="background:#3B0D24;color:#F472B6">P1</div>
+          <div>
+            <div class="method-title">Paper 1 — Commentaire comparatif (HL)</div>
+            <div class="method-subtitle">2h15 · 2 textes à comparer · 5 pts sur Concepts</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text"><strong>15 min de lecture :</strong> Lis les deux textes. Identifie le type (lit./non-lit.), le contexte, le ton général.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Thèse comparative :</strong> Formule une idée directrice qui lie les DEUX textes. Ne les analyse pas séparément!</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Plan en 3 parties :</strong> Chaque partie = une comparaison (similitude ou contraste) avec exemples des deux textes.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Analyse des procédés :</strong> Nomme le procédé → cite → explique l'effet → relie au concept central.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Conclusion :</strong> Réponds à la question implicite. Élargis à une réflexion sur le langage/la société.</div></div>
+          </div>
+          <div class="tip-box"><strong>Structure paragraphe :</strong> Idée directrice → Texte A (citation + analyse) → Texte B (citation + analyse) → Comparaison → Lien au concept IB</div>
+        </div>
+      </div>
+
+      <div class="method-card" style="--accent:#EC4899;--accent-dim:#3B0D24">
+        <div class="method-header">
+          <div class="method-number" style="background:#3B0D24;color:#F472B6">P2</div>
+          <div>
+            <div class="method-title">Paper 2 — Essai comparatif (œuvres au programme)</div>
+            <div class="method-subtitle">1h45 · Question parmi 4 · Citer 2 œuvres minimum</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Choisis la question</strong> qui correspond le mieux à tes œuvres. Prends 10 min pour planifier.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Thèse claire :</strong> Prends une position (pas neutre). L'intro doit annoncer ta réponse à la question.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">3 parties thématiques, chacune avec des exemples précis de <strong>deux œuvres différentes</strong>.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Intègre le <strong>contexte</strong> (auteur, époque, courant) de façon pertinente, pas décorative.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="method-card" style="--accent:#EC4899;--accent-dim:#3B0D24">
+        <div class="method-header">
+          <div class="method-number" style="background:#3B0D24;color:#F472B6">HL</div>
+          <div>
+            <div class="method-title">HL Essay — Essai personnel (1200-1500 mots)</div>
+            <div class="method-subtitle">Travail à la maison · Évaluation interne · Poids 20%</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <ul>
+            <li>Choix d'une œuvre au programme → formulation d'une question de recherche précise</li>
+            <li>La question doit impliquer un <strong>concept du cours</strong> (identité, représentation…)</li>
+            <li>Structure : intro (avec question) → développement en 3-4 parties → conclusion</li>
+            <li>Utilise des <strong>preuves textuelles</strong> précises, pas de paraphrase</li>
+            <li>Montre une lecture <strong>originale et argumentée</strong>, pas un résumé</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="fran-pratique">
+      <div class="section-title">Pratique — Analyse de textes</div>
+      <div id="fran-quiz"></div>
+    </div>
+
+    <div class="tab-panel" id="fran-flashcards">
+      <div class="section-title">Flashcards — Figures de style</div>
+      <div class="flashcard-container" onclick="flipCard('fran')">
+        <div class="flashcard" id="flashcard-fran">
+          <div class="flashcard-face flashcard-front">
+            <div class="flashcard-label">Clique pour retourner</div>
+            <div class="flashcard-text" id="fc-fran-q">Qu'est-ce qu'une analepse ?</div>
+          </div>
+          <div class="flashcard-face flashcard-back" style="--accent:#EC4899">
+            <div class="flashcard-label">Réponse</div>
+            <div class="flashcard-answer" id="fc-fran-a">Un retour en arrière dans le récit (aussi appelé "flashback"). L'analepse rompt la chronologie linéaire pour évoquer des événements passés.</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard-nav">
+        <button class="btn" onclick="prevCard('fran')">← Précédent</button>
+        <span id="fc-fran-counter" style="font-size:13px;color:var(--text-muted)">1 / 8</span>
+        <button class="btn" onclick="nextCard('fran')">Suivant →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ ENGLISH ═══════════════════════════════════ -->
+<div id="page-eng" class="page" style="display:none">
+  <div class="subject-header" style="--accent:#F59E0B;--accent-dim:#3D2A00">
+    <div class="subject-eyebrow">GROUP 2 · HL</div>
+    <div class="subject-title">English B HL</div>
+    <div class="subject-meta">
+      <span class="meta-chip" style="border-color:#F59E0B44;color:#FCD34D;background:#3D2A0022">Language Acquisition</span>
+      <span class="meta-chip" style="border-color:#F59E0B44;color:#FCD34D;background:#3D2A0022">Paper 1 + Paper 2 + IO</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs-eng" style="--accent:#F59E0B">
+    <div class="tab active" onclick="showTab('eng','cours')">📚 Course Content</div>
+    <div class="tab" onclick="showTab('eng','methodes')">📝 Methods</div>
+    <div class="tab" onclick="showTab('eng','pratique')">✏️ Practice</div>
+    <div class="tab" onclick="showTab('eng','flashcards')">🃏 Flashcards</div>
+  </div>
+
+  <div class="content">
+    <div class="tab-panel active" id="eng-cours">
+      <div class="section-title">English B HL — Core Themes</div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🌐 5 Core Themes</div>
+          <div class="card-body">
+            <ul>
+              <li><strong>Identities</strong> — personal & cultural identity, beliefs, values</li>
+              <li><strong>Experiences</strong> — leisure, travel, customs, migration</li>
+              <li><strong>Human Ingenuity</strong> — technology, arts, innovation</li>
+              <li><strong>Social Organisation</strong> — community, work, law, politics</li>
+              <li><strong>Sharing the Planet</strong> — environment, peace, ethics</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📄 Text Types (HL)</div>
+          <div class="card-body">
+            <ul>
+              <li><strong>Receptive :</strong> articles, reports, essays, speeches, interviews</li>
+              <li><strong>Productive :</strong> formal letters, emails, blogs, reports, speeches</li>
+              <li><strong>Literary texts :</strong> 2 works studied (HL only)</li>
+              <li>Register: formal vs informal vs neutral</li>
+              <li>Audience & purpose always considered</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📚 Literary Component (HL only)</div>
+        <div class="card-body">
+          <ul>
+            <li>2 literary works in English studied throughout the course</li>
+            <li>At least one work from the <strong>IB Prescribed Literature in Translation (PLT)</strong></li>
+            <li>Used in <strong>Paper 2</strong> essay and in the <strong>Individual Oral (IO)</strong></li>
+            <li>Focus: global issues, author's choices, cultural context</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="eng-methodes">
+      <div class="section-title">Paper Methods</div>
+
+      <div class="method-card" style="--accent:#F59E0B;--accent-dim:#3D2A00">
+        <div class="method-header">
+          <div class="method-number" style="background:#3D2A00;color:#FCD34D">P1</div>
+          <div>
+            <div class="method-title">Paper 1 — Reading Comprehension</div>
+            <div class="method-subtitle">1h15 · 40 pts · 3 texts · Multiple formats</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Skim the text first:</strong> title, subheadings, images. Get the gist before reading carefully.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">For True/False/Not Given: <strong>base your answer only on the text</strong>, not your own knowledge.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Vocabulary questions: use <strong>context clues</strong>. Look at the surrounding sentences.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Text-handling tasks: read the instructions very carefully — "from the text" means quote.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="method-card" style="--accent:#F59E0B;--accent-dim:#3D2A00">
+        <div class="method-header">
+          <div class="method-number" style="background:#3D2A00;color:#FCD34D">P2</div>
+          <div>
+            <div class="method-title">Paper 2 — Written Production</div>
+            <div class="method-subtitle">1h45 · 2 tasks · Section A (required) + Section B (essay)</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Section A:</strong> Write in a specific format (letter, speech, blog). Marks for format conventions.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Always state the <strong>purpose, audience, and context</strong> in your writing implicitly.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Section B (HL):</strong> Literary essay responding to a prompt. Use both literary works with textual evidence.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Focus on <strong>global issues</strong> connected to the themes, not just plot summary.</div></div>
+          </div>
+          <div class="tip-box"><strong>💡 Format conventions matter!</strong> A letter needs: date, salutation, body, closing. A blog needs: title, informal tone, direct address to reader.</div>
+        </div>
+      </div>
+
+      <div class="method-card" style="--accent:#F59E0B;--accent-dim:#3D2A00">
+        <div class="method-header">
+          <div class="method-number" style="background:#3D2A00;color:#FCD34D">IO</div>
+          <div>
+            <div class="method-title">Individual Oral — Oral Assessment</div>
+            <div class="method-subtitle">15 min · Internal + External · Extract + Literary work</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Choose a global issue</strong> that connects one non-literary text extract + one literary work.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text"><strong>10 min presentation:</strong> 5 min on each work — author's choices, how they portray the global issue.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text"><strong>5 min discussion:</strong> Examiner asks follow-up questions. Show flexibility and depth of thinking.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text">Use precise literary terms: imagery, tone, structure, diction, symbolism — with examples.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="eng-pratique">
+      <div class="section-title">Practice Questions</div>
+      <div id="eng-quiz"></div>
+    </div>
+
+    <div class="tab-panel" id="eng-flashcards">
+      <div class="section-title">Flashcards — Key Concepts</div>
+      <div class="flashcard-container" onclick="flipCard('eng')">
+        <div class="flashcard" id="flashcard-eng">
+          <div class="flashcard-face flashcard-front">
+            <div class="flashcard-label">Click to flip</div>
+            <div class="flashcard-text" id="fc-eng-q">What is a "global issue" in the context of English B HL?</div>
+          </div>
+          <div class="flashcard-face flashcard-back" style="--accent:#F59E0B">
+            <div class="flashcard-label">Answer</div>
+            <div class="flashcard-answer" id="fc-eng-a">A global issue is a concern or challenge that transcends national boundaries, has wide impact, and is explored through different perspectives in literary and non-literary texts (e.g., climate change, identity, migration).</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard-nav">
+        <button class="btn" onclick="prevCard('eng')">← Previous</button>
+        <span id="fc-eng-counter" style="font-size:13px;color:var(--text-muted)">1 / 6</span>
+        <button class="btn" onclick="nextCard('eng')">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ HISTOIRE ═══════════════════════════════════ -->
+<div id="page-hist" class="page" style="display:none">
+  <div class="subject-header" style="--accent:#EF4444;--accent-dim:#3B0D0D">
+    <div class="subject-eyebrow">GROUPE 3 · SL</div>
+    <div class="subject-title">Histoire SL</div>
+    <div class="subject-meta">
+      <span class="meta-chip" style="border-color:#EF444444;color:#FC8181;background:#3B0D0D22">Paper 1 + Paper 2</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs-hist" style="--accent:#EF4444">
+    <div class="tab active" onclick="showTab('hist','cours')">📚 Cours</div>
+    <div class="tab" onclick="showTab('hist','methodes')">📝 Méthodes</div>
+    <div class="tab" onclick="showTab('hist','pratique')">✏️ Pratique</div>
+    <div class="tab" onclick="showTab('hist','flashcards')">🃏 Flashcards</div>
+  </div>
+
+  <div class="content">
+    <div class="tab-panel active" id="hist-cours">
+      <div class="section-title">Contenu programme Histoire SL</div>
+
+      <div class="card">
+        <div class="card-title">📜 Paper 1 — Etude de cas prescrite</div>
+        <div class="card-body">
+          <p style="margin-bottom:10px">Le Paper 1 porte sur une <strong>étude de cas prescrite</strong> avec des sources primaires et secondaires. Les thèmes principaux en TZ2 :</p>
+          <ul>
+            <li><strong>Mouvement des droits civiques (USA, 1954-1968)</strong></li>
+            <li>Guerre froide, Cuba, Berlin</li>
+            <li>Apartheid en Afrique du Sud</li>
+            <li>Guerre d'indépendance d'Algérie</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📜 Paper 2 — Sujets mondiaux</div>
+        <div class="card-body">
+          <p style="margin-bottom:10px">Deux essais sur des sujets au choix. Sujets fréquents :</p>
+          <div class="grid-2">
+            <ul>
+              <li><strong>Sujets 1 :</strong> Guerres et armistices (1880–1945)</li>
+              <li><strong>Sujet 5 :</strong> Guerres froides (1947–1991)</li>
+              <li><strong>Sujet 10 :</strong> États autoritaires (XXe s.)</li>
+            </ul>
+            <ul>
+              <li><strong>Sujet 11 :</strong> Mouvement des droits de l'homme</li>
+              <li><strong>Sujet 12 :</strong> La Guerre froide</li>
+              <li>Connais au moins <strong>2 pays différents</strong> par sujet</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⚔ Repères chronologiques — Guerre froide</div>
+        <div class="card-body">
+          <div class="timeline">
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">1945</div><div class="timeline-content"><strong>Yalta & Potsdam</strong> — Partage du monde, naissance de la bipolarisation</div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">1947</div><div class="timeline-content"><strong>Doctrine Truman & Plan Marshall</strong> — Politique d'endiguement du communisme</div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">1961</div><div class="timeline-content"><strong>Mur de Berlin</strong> — Symbole de la division Est/Ouest</div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">1962</div><div class="timeline-content"><strong>Crise des missiles de Cuba</strong> — Pic de tension nucléaire</div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">1989</div><div class="timeline-content"><strong>Chute du mur de Berlin</strong> — Fin symbolique de la Guerre froide</div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">1991</div><div class="timeline-content"><strong>Dissolution de l'URSS</strong> — Fin officielle de la Guerre froide</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="hist-methodes">
+      <div class="section-title">Méthodes Histoire</div>
+
+      <div class="method-card" style="--accent:#EF4444;--accent-dim:#3B0D0D">
+        <div class="method-header">
+          <div class="method-number" style="background:#3B0D0D;color:#FC8181">P1</div>
+          <div>
+            <div class="method-title">Paper 1 — Analyse de sources (1h)</div>
+            <div class="method-subtitle">4 questions · Sources primaires et secondaires</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Q1 (3 pts) :</strong> "Qu'est-ce que la source nous apprend sur…" → Sélectionne 3 informations précises.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Q2 (4 pts) :</strong> Valeur et limites d'une source → Méthode <strong>OPCVL</strong> (voir ci-dessous).</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Q3 (6 pts) :</strong> Compare deux sources → Similitudes et différences sur un aspect précis.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Q4 (9 pts) :</strong> Utilise TOUTES les sources + tes connaissances → Réponds à la question globale.</div></div>
+          </div>
+          <div class="tip-box">
+            <strong>OPCVL :</strong> <br>
+            <strong>O</strong>rigine — qui ? quand ? où ?<br>
+            <strong>P</strong>urpose — pourquoi ? pour qui ?<br>
+            <strong>C</strong>ontenu — qu'est-ce que la source dit ?<br>
+            <strong>V</strong>aleur — pourquoi est-elle utile ?<br>
+            <strong>L</strong>imite — qu'est-ce qu'elle ne dit pas / biais ?
+          </div>
+        </div>
+      </div>
+
+      <div class="method-card" style="--accent:#EF4444;--accent-dim:#3B0D0D">
+        <div class="method-header">
+          <div class="method-number" style="background:#3B0D0D;color:#FC8181">P2</div>
+          <div>
+            <div class="method-title">Paper 2 — Deux essais (1h30)</div>
+            <div class="method-subtitle">2 sujets différents · Plan structuré + exemples de 2 pays</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Introduction :</strong> Définis les termes clés, pose le contexte historique, annonce ta thèse claire.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Développement :</strong> 3 paragraphes thématiques, chacun avec des exemples de <strong>2 pays différents</strong>.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Nuance :</strong> Montre les contre-arguments ou les limites. L'IB récompense la complexité.</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Conclusion :</strong> Réponds directement à la question, synthèse de ton argumentation.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="hist-pratique">
+      <div class="section-title">Questions de pratique</div>
+      <div id="hist-quiz"></div>
+    </div>
+
+    <div class="tab-panel" id="hist-flashcards">
+      <div class="section-title">Flashcards — Dates & Concepts</div>
+      <div class="flashcard-container" onclick="flipCard('hist')">
+        <div class="flashcard" id="flashcard-hist">
+          <div class="flashcard-face flashcard-front">
+            <div class="flashcard-label">Clique pour retourner</div>
+            <div class="flashcard-text" id="fc-hist-q">Qu'est-ce que la doctrine Truman (1947) ?</div>
+          </div>
+          <div class="flashcard-face flashcard-back" style="--accent:#EF4444">
+            <div class="flashcard-label">Réponse</div>
+            <div class="flashcard-answer" id="fc-hist-a">Politique américaine d'endiguement du communisme : les USA s'engagent à soutenir tout peuple menacé par des régimes autoritaires ou une pression extérieure communiste.</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard-nav">
+        <button class="btn" onclick="prevCard('hist')">← Précédent</button>
+        <span id="fc-hist-counter" style="font-size:13px;color:var(--text-muted)">1 / 8</span>
+        <button class="btn" onclick="nextCard('hist')">Suivant →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ BM ═══════════════════════════════════ -->
+<div id="page-bm" class="page" style="display:none">
+  <div class="subject-header" style="--accent:#8B5CF6;--accent-dim:#1E1130">
+    <div class="subject-eyebrow">GROUPE 3 · HL</div>
+    <div class="subject-title">Business Management HL</div>
+    <div class="subject-meta">
+      <span class="meta-chip" style="border-color:#8B5CF644;color:#A78BFA;background:#1E113022">Paper 1 + Paper 2 + Paper 3 (HL)</span>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs-bm" style="--accent:#8B5CF6">
+    <div class="tab active" onclick="showTab('bm','cours')">📚 Cours</div>
+    <div class="tab" onclick="showTab('bm','methodes')">📝 Méthodes</div>
+    <div class="tab" onclick="showTab('bm','pratique')">✏️ Pratique</div>
+    <div class="tab" onclick="showTab('bm','flashcards')">🃏 Flashcards</div>
+  </div>
+
+  <div class="content">
+    <div class="tab-panel active" id="bm-cours">
+      <div class="section-title">Unités du programme BM HL</div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🏢 Unité 1 — Organisation des entreprises</div>
+          <div class="card-body">
+            <ul>
+              <li>Types d'organisations : secteur public/privé, ONG</li>
+              <li>Objectifs : profit, croissance, survie, RSE</li>
+              <li>Parties prenantes (stakeholders) et conflits</li>
+              <li>Vision, mission, objectifs SMART</li>
+              <li>Croissance interne/externe, fusions, acquisitions</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">👥 Unité 2 — Ressources humaines</div>
+          <div class="card-body">
+            <ul>
+              <li>Motivation : Taylor, Maslow, Herzberg, McClelland</li>
+              <li>Leadership : styles (autocratique, démocratique, laissez-faire, paternaliste)</li>
+              <li>Organisation : organigramme, hiérarchie, délégation, centralisation</li>
+              <li>Recrutement, formation, évaluation</li>
+              <li>Culture organisationnelle</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">📢 Unité 4 — Marketing</div>
+          <div class="card-body">
+            <ul>
+              <li><strong>4P :</strong> Produit, Prix, Place (distribution), Promotion</li>
+              <li>7P (services) : + Personnes, Processus, Preuves physiques</li>
+              <li>Recherche marketing : primaire vs secondaire</li>
+              <li>Segmentation, ciblage, positionnement</li>
+              <li>Cycle de vie du produit + matrice BCG</li>
+              <li>Élasticité-prix de la demande</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">💰 Unité 3 — Finance & Comptabilité</div>
+          <div class="card-body">
+            <ul>
+              <li><strong>Compte de résultat :</strong> CA, charges, bénéfice brut/net</li>
+              <li><strong>Bilan :</strong> actif = passif + capitaux propres</li>
+              <li><strong>Cash-flow :</strong> flux de trésorerie, prévisions</li>
+              <li>Ratios : liquidité, rentabilité, levier</li>
+              <li>Seuil de rentabilité (break-even)</li>
+              <li>Budget et écarts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⚙️ Unité 5 — Opérations (HL)</div>
+        <div class="card-body">
+          <div class="grid-2">
+            <ul>
+              <li>Méthodes de production : travail à la tâche, à la chaîne, en cellule, continue</li>
+              <li>Gestion des stocks : Juste-à-temps (JIT) vs stock de sécurité</li>
+              <li>Qualité : contrôle, assurance, TQM (Gestion Qualité Totale)</li>
+            </ul>
+            <ul>
+              <li>Lean production : kaizen, 5S, élimination des gaspillages</li>
+              <li>Chaîne d'approvisionnement</li>
+              <li>Innovation et R&D</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🌐 Unité 6 — Entreprises et mondialisation (HL seulement)</div>
+        <div class="card-body">
+          <ul>
+            <li><strong>Multinationales (MNE) :</strong> avantages et impacts (emploi, culture, environnement)</li>
+            <li>Stratégies internationales : exportation, joint-venture, franchise, filiale</li>
+            <li>Obstacles au commerce international : tarifs, quotas, réglementations</li>
+            <li>RSE internationale et durabilité</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="bm-methodes">
+      <div class="section-title">Méthodes par Paper</div>
+
+      <div class="method-card" style="--accent:#8B5CF6;--accent-dim:#1E1130">
+        <div class="method-header">
+          <div class="method-number" style="background:#1E1130;color:#A78BFA">P1</div>
+          <div>
+            <div class="method-title">Paper 1 — Étude de cas (avec ressources)</div>
+            <div class="method-subtitle">1h15 SL / 2h15 HL · Questions sur une entreprise fictive</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Lis l'étude de cas avant</strong> les questions. Repère : secteur, objectifs, parties prenantes, problèmes.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Définir (2 pts) :</strong> Définition précise + exemple. 2-3 lignes maximum.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Expliquer (4-6 pts) :</strong> Concept + application au cas. Utilise les données du texte!</div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Évaluer (10 pts) :</strong> Arguments POUR → Arguments CONTRE → Jugement nuancé + recommandation.</div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-text">Toujours <strong>référencer l'entreprise</strong> par son nom, pas "la société". Montre que tu as lu le cas.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="method-card" style="--accent:#8B5CF6;--accent-dim:#1E1130">
+        <div class="method-header">
+          <div class="method-number" style="background:#1E1130;color:#A78BFA">P2</div>
+          <div>
+            <div class="method-title">Paper 2 — Questions structurées (sans ressources)</div>
+            <div class="method-subtitle">1h45 · Connaissances pures + analyse</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Les questions demandent des <strong>connaissances théoriques pures</strong> + des exemples réels d'entreprises.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Connais des <strong>exemples réels</strong> : Apple, Tesla, Nike, Amazon, Unilever, IKEA, etc.</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Pour les calculs : montre toutes les étapes. Un résultat faux avec bonne méthode = points partiels.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="method-card" style="--accent:#8B5CF6;--accent-dim:#1E1130">
+        <div class="method-header">
+          <div class="method-number" style="background:#1E1130;color:#A78BFA">P3</div>
+          <div>
+            <div class="method-title">Paper 3 — Texte HL (40 min, 25 pts)</div>
+            <div class="method-subtitle">HL seulement · Texte sur une entreprise réelle ou fictive</div>
+          </div>
+        </div>
+        <div class="method-body">
+          <div class="step-list">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Analyse critique d'un texte lié à un <strong>problème d'entreprise spécifique</strong>.</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Lie le problème aux <strong>concepts HL</strong> (innovation, mondialisation, croissance).</div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-text">Propose des <strong>recommandations concrètes</strong> avec justification théorique.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="bm-pratique">
+      <div class="section-title">Questions de pratique</div>
+      <div id="bm-quiz"></div>
+    </div>
+
+    <div class="tab-panel" id="bm-flashcards">
+      <div class="section-title">Flashcards — Concepts clés</div>
+      <div class="flashcard-container" onclick="flipCard('bm')">
+        <div class="flashcard" id="flashcard-bm">
+          <div class="flashcard-face flashcard-front">
+            <div class="flashcard-label">Clique pour retourner</div>
+            <div class="flashcard-text" id="fc-bm-q">Quelle est la différence entre bénéfice brut et bénéfice net ?</div>
+          </div>
+          <div class="flashcard-face flashcard-back" style="--accent:#8B5CF6">
+            <div class="flashcard-label">Réponse</div>
+            <div class="flashcard-answer" id="fc-bm-a">Bénéfice brut = CA − Coût des ventes (COGS)<br><br>Bénéfice net = Bénéfice brut − Charges d'exploitation (loyer, salaires, marketing, etc.)</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard-nav">
+        <button class="btn" onclick="prevCard('bm')">← Précédent</button>
+        <span id="fc-bm-counter" style="font-size:13px;color:var(--text-muted)">1 / 8</span>
+        <button class="btn" onclick="nextCard('bm')">Suivant →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ TOK & EE ═══════════════════════════════════ -->
+<div id="page-tok" class="page" style="display:none">
+  <div class="subject-header" style="--accent:#8B5CF6;--accent-dim:#1E1130">
+    <div class="subject-eyebrow">COMPOSANTE CENTRALE · IB CORE</div>
+    <div class="subject-title">TOK & Extended Essay</div>
+  </div>
+
+  <div class="content">
+    <div class="section-title">Theory of Knowledge (TOK)</div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">💡 TOK Exhibition</div>
+        <div class="card-body">
+          <ul>
+            <li>3 objets liés à <strong>une question de pratique IA</strong></li>
+            <li>Chaque objet : 95-100 mots + justification</li>
+            <li>Les objets doivent être <strong>réels et contextualisés</strong></li>
+            <li>Montre comment la question se manifeste dans le monde réel</li>
+            <li>Noté : 0/1/2 par objet (max 6 pts = grade A)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📝 TOK Essay</div>
+        <div class="card-body">
+          <ul>
+            <li>1600 mots max · Titre prescrit par l'IB</li>
+            <li>Structure : intro → 2-3 arguments + contre-arguments → conclusion</li>
+            <li>Utilise des <strong>Exemples de Connaissances (KE)</strong> variés</li>
+            <li>Liens avec au moins <strong>2 domaines de connaissances (AOK)</strong></li>
+            <li>Question centrale : "Comment savons-nous ?"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Extended Essay (EE)</div>
+    <div class="card">
+      <div class="card-title">📖 Structure de l'EE</div>
+      <div class="card-body">
+        <div class="grid-2">
+          <ul>
+            <li><strong>4000 mots maximum</strong></li>
+            <li>Recherche indépendante sur une matière IB</li>
+            <li>Question de recherche précise et délimitée</li>
+            <li>Sources primaires et secondaires</li>
+          </ul>
+          <ul>
+            <li>Introduction → Développement → Conclusion</li>
+            <li>Bibliographie obligatoire (style MLA ou APA)</li>
+            <li>Entretien de réflexion (RPPF) avec superviseur</li>
+            <li>Grade A à E (combiné avec TOK)</li>
+          </ul>
+        </div>
+        <div class="tip-box" style="margin-top:12px"><strong>🏆 Bonus points :</strong> EE grade A + TOK grade A = 3 points bonus. EE A + TOK B (ou inversement) = 2 pts bonus.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ OUTILS ═══════════════════════════════════ -->
+<div id="page-tools" class="page" style="display:none">
+  <div class="subject-header" style="--accent:#F59E0B;--accent-dim:#3D2A00">
+    <div class="subject-eyebrow">PRODUCTIVITÉ</div>
+    <div class="subject-title">Outils de révision</div>
+  </div>
+
+  <div class="content">
+    <div class="section-title">🍅 Timer Pomodoro</div>
+    <div class="card" style="text-align:center">
+      <div id="timer-display" style="font-family:'JetBrains Mono',monospace;font-size:64px;color:#fff;margin:10px 0;letter-spacing:-2px">25:00</div>
+      <div id="timer-mode" style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Séance de travail</div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" id="timer-btn" onclick="toggleTimer()">▶ Démarrer</button>
+        <button class="btn" onclick="resetTimer()">↺ Reset</button>
+        <button class="btn" onclick="setTimer(25,'Séance de travail')">25 min</button>
+        <button class="btn" onclick="setTimer(5,'Pause courte')">5 min</button>
+        <button class="btn" onclick="setTimer(15,'Pause longue')">15 min</button>
+        <button class="btn" onclick="setTimer(45,'Session longue')">45 min</button>
+      </div>
+      <div class="progress-bar" style="margin-top:20px"><div class="progress-fill" id="timer-progress" style="width:100%"></div></div>
+    </div>
+
+    <div class="section-title">📋 Checklist de révision</div>
+    <div class="card">
+      <div id="checklist"></div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <input id="new-task" type="text" placeholder="Ajouter une tâche..." style="flex:1;padding:8px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none" onkeydown="if(event.key==='Enter')addTask()">
+        <button class="btn btn-primary" onclick="addTask()">+ Ajouter</button>
+      </div>
+    </div>
+
+    <div class="section-title">📊 Suivi de progression</div>
+    <div class="card">
+      <div class="card-title">Confiance par matière (auto-évaluation)</div>
+      <div style="margin-top:4px" id="confidence-bars"></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ══ NAVIGATION ══
+const pages = ['home','math','ses','fran','eng','hist','bm','tok','tools'];
+
+function showPage(id) {
+  pages.forEach(p => {
+    const el = document.getElementById('page-'+p);
+    if(el) el.style.display = 'none';
+  });
+  document.getElementById('page-'+id).style.display = 'block';
+
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  const subjects = {math:'math',ses:'ses',fran:'fran',eng:'eng',hist:'hist',bm:'bm',tok:'tok',tools:'tools',home:'home'};
+  document.querySelectorAll('.nav-item').forEach(el => {
+    if(el.getAttribute('onclick') && el.getAttribute('onclick').includes("'"+id+"'")) {
+      el.classList.add('active');
+    }
+  });
+}
+
+// ══ TABS ══
+function showTab(subject, tab) {
+  document.querySelectorAll('#tabs-'+subject+' .tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('#'+subject+'-'+tab.replace(/[^a-z]/g,'')).forEach(p => {});
+
+  // Find clicked tab
+  const tabs = document.querySelectorAll('#tabs-'+subject+' .tab');
+  const tabNames = ['cours','methodes','pratique','flashcards'];
+  tabNames.forEach((t,i) => {
+    const panel = document.getElementById(subject+'-'+t);
+    if(panel) panel.classList.remove('active');
+    if(tabs[i]) tabs[i].classList.remove('active');
+  });
+
+  const panel = document.getElementById(subject+'-'+tab);
+  if(panel) panel.classList.add('active');
+
+  // Find matching tab button
+  tabs.forEach(t => {
+    if(t.getAttribute('onclick') && t.getAttribute('onclick').includes("'"+tab+"'")) {
+      t.classList.add('active');
+    }
+  });
+}
+
+// ══ COUNTDOWN ══
+function updateCountdown() {
+  const examDate = new Date('2026-05-01');
+  const today = new Date();
+  const diff = Math.ceil((examDate - today) / (1000*60*60*24));
+  const startDate = new Date('2025-09-01');
+  const total = Math.ceil((examDate - startDate) / (1000*60*60*24));
+  const elapsed = Math.ceil((today - startDate) / (1000*60*60*24));
+  const pct = Math.min(100, Math.max(0, (elapsed/total)*100));
+
+  document.getElementById('countdown-num').textContent = diff > 0 ? diff : '🎓';
+  document.getElementById('countdown-sub').textContent = diff > 0 ? 'jours avant les examens' : 'Bonne chance !';
+  document.getElementById('progress-fill').style.width = pct+'%';
+}
+updateCountdown();
+
+// ══ QUIZ DATA ══
+const quizData = {
+  math: [
+    { q: "Quelle est la somme S∞ d'une suite géométrique de premier terme u₁=4 et de raison r=1/2 ?", opts: ["4","6","8","12"], ans: 2, exp: "S∞ = u₁/(1−r) = 4/(1−½) = 4/(½) = 8" },
+    { q: "Quelle est la dérivée de f(x) = x³ − 3x² + 2x ?", opts: ["3x² − 6x + 2","x³ − 6x","3x − 6","2x² − 3x + 2"], ans: 0, exp: "f'(x) = 3x² − 6x + 2 (règle puissance appliquée terme à terme)" },
+    { q: "Si X~B(5, 0.3), quel est P(X=2) ?", opts: ["0.308","0.132","0.264","0.185"], ans: 0, exp: "P(X=2) = C(5,2)·0.3²·0.7³ = 10·0.09·0.343 ≈ 0.309" },
+    { q: "Quel est le discriminant de 2x²−3x+1=0 ?", opts: ["1","−1","17","−7"], ans: 0, exp: "Δ = b²−4ac = 9−8 = 1" }
+  ],
+  ses: [
+    { q: "Lequel de ces exemples illustre une rétroaction POSITIVE ?", opts: ["Un thermostat qui régule la température","La fonte des glaces réduisant l'albédo et amplifiant le réchauffement","Un écosystème qui récupère après une sécheresse","La régulation de la population par les prédateurs"], ans: 1, exp: "La fonte des glaces réduit l'albédo → plus de chaleur absorbée → plus de fonte : c'est un amplificateur, donc une rétroaction positive." },
+    { q: "L'efficacité écologique entre deux niveaux trophiques est généralement de :", opts: ["50%","25%","10%","1%"], ans: 2, exp: "La règle des 10% : seulement 10% de l'énergie est transférée d'un niveau trophique au suivant." },
+    { q: "Quelle est la formule de l'indice de Simpson ?", opts: ["D = Σ(n/N)","D = 1 − Σ(n/N)²","D = N/Σn","D = Σ(n²/N)"], ans: 1, exp: "D = 1 − Σ(n/N)² où n = nombre d'individus de chaque espèce, N = total" },
+  ],
+  fran: [
+    { q: "Quelle figure de style consiste à attribuer des caractéristiques humaines à un objet ou une abstraction ?", opts: ["Métaphore","Personnification","Hyperbole","Oxymore"], ans: 1, exp: "La personnification donne des traits humains à quelque chose d'inanimé (ex: 'le soleil souriait')." },
+    { q: "Dans un commentaire comparatif HL (Paper 1), comment doit-on organiser l'analyse ?", opts: ["Texte A puis Texte B séparément","Par procédés uniquement","Par thèmes comparatifs, en tissant les deux textes","Chronologiquement"], ans: 2, exp: "L'IB attend une analyse comparative intégrée : chaque partie doit relier les deux textes autour d'un axe commun." },
+    { q: "Qu'est-ce qu'une prolepse ?", opts: ["Un retour en arrière","Une anticipation du futur dans le récit","Une répétition","Un dialogue imaginaire"], ans: 1, exp: "La prolepse (ou flash-forward) anticipe un événement futur, rompant la chronologie linéaire." },
+  ],
+  eng: [
+    { q: "In English B HL, which component is exclusive to HL students?", opts: ["Paper 1","The Individual Oral","The literary texts component","Paper 2 Section A"], ans: 2, exp: "HL students study 2 literary works which are used in Paper 2 and the IO. SL students have no literary component." },
+    { q: "What does 'register' mean in language study?", opts: ["The volume of speech","The level of formality appropriate to a context","The grammatical rules of a language","The accent of the speaker"], ans: 1, exp: "Register refers to the variety of language used in different social situations — formal, informal, technical, etc." },
+    { q: "In an Individual Oral (IO), what must the student connect?", opts: ["Two literary texts","One literary work and one non-literary extract through a global issue","Two non-literary texts","Paper 1 and Paper 2 content"], ans: 1, exp: "The IO requires students to explore how a global issue is presented in ONE literary work and ONE non-literary text extract." },
+  ],
+  hist: [
+    { q: "Quelle est la méthode OPCVL utilisée en Paper 1 d'Histoire ?", opts: ["Origine, Preuve, Contexte, Valeur, Limite","Objectif, Problème, Chronologie, Vérité, Logique","Origine, Purpose, Contenu, Valeur, Limite","Observation, Preuve, Comparaison, Validité, Lien"], ans: 2, exp: "OPCVL : Origine (qui, quand, où), Purpose (pourquoi, pour qui), Contenu (que dit-elle), Valeur (utilité), Limite (biais, lacunes)" },
+    { q: "Quel événement de 1961 symbolise la division Est/Ouest de la Guerre froide ?", opts: ["Le plan Marshall","La construction du mur de Berlin","La crise des missiles de Cuba","La création de l'OTAN"], ans: 1, exp: "Le mur de Berlin, construit en août 1961, est devenu le symbole physique de la division entre le bloc de l'Ouest et le bloc de l'Est." },
+    { q: "En Paper 2, combien de cas/pays différents faut-il idéalement mentionner par essai ?", opts: ["1","Au moins 2","3 minimum","4 ou plus"], ans: 1, exp: "L'IB exige des exemples de régions/pays différents pour montrer une compréhension globale du sujet. Au moins 2 est requis pour les points supérieurs." },
+  ],
+  bm: [
+    { q: "Selon Herzberg, lesquels sont des 'facteurs motivateurs' (et non des facteurs d'hygiène) ?", opts: ["Salaire, conditions de travail, sécurité d'emploi","Reconnaissance, responsabilité, accomplissement","Supervision, relations avec collègues, politique d'entreprise","Toutes les conditions physiques de travail"], ans: 1, exp: "Pour Herzberg, les facteurs motivateurs (qui créent vraiment la satisfaction) sont : réalisation, reconnaissance, nature du travail, responsabilité, avancement." },
+    { q: "Bénéfice brut = ?", opts: ["CA − Toutes les charges","CA − Coût des ventes (COGS)","Bénéfice net + impôts","CA − Charges de personnel"], ans: 1, exp: "Bénéfice brut = Chiffre d'affaires − Coût des Marchandises Vendues (COGS/coût de revient). Le bénéfice net déduit ensuite toutes les autres charges d'exploitation." },
+    { q: "La matrice BCG classe les produits selon :", opts: ["Part de marché relative et taux de croissance du marché","Rentabilité et volume de ventes","Cycle de vie et prix","Investissement et risque"], ans: 0, exp: "La matrice BCG utilise deux axes : la part de marché relative (force concurrentielle) et le taux de croissance du marché (attractivité). Elle produit 4 catégories : Vedettes, Vaches à lait, Dilemmes, Poids morts." },
+  ]
+};
+
+// ══ RENDER QUIZ ══
+function renderQuiz(subject) {
+  const container = document.getElementById(subject+'-quiz');
+  if(!container || container.innerHTML !== '') return;
+  const questions = quizData[subject] || [];
+  questions.forEach((q, qi) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    div.innerHTML = `
+      <div class="quiz-q">${qi+1}. ${q.q}</div>
+      <div class="quiz-options" id="opts-${subject}-${qi}">
+        ${q.opts.map((o,i) => `<button class="quiz-option" onclick="checkAnswer('${subject}',${qi},${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb-${subject}-${qi}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function checkAnswer(subject, qi, selected) {
+  const q = quizData[subject][qi];
+  const opts = document.querySelectorAll(`#opts-${subject}-${qi} .quiz-option`);
+  const fb = document.getElementById(`fb-${subject}-${qi}`);
+  opts.forEach((o,i) => {
+    o.disabled = true;
+    if(i === q.ans) o.classList.add('correct');
+    else if(i === selected && selected !== q.ans) o.classList.add('wrong');
+  });
+  fb.className = 'quiz-feedback show ' + (selected === q.ans ? 'correct' : 'wrong');
+  fb.textContent = (selected === q.ans ? '✓ Correct ! ' : '✗ Incorrect. ') + q.exp;
+}
+
+// Initialize quizzes when tabs are clicked - override showTab for quiz loading
+const origShowTab = window.showTab;
+window.showTab = function(subject, tab) {
+  origShowTab(subject, tab);
+  if(tab === 'pratique') renderQuiz(subject);
+};
+
+// ══ FLASHCARDS DATA ══
+const flashcardData = {
+  math: [
+    {q:"Formule de la suite géométrique de terme général", a:"uₙ = u₁ · r^(n−1)\n\nOù u₁ est le premier terme et r la raison"},
+    {q:"Formule de la somme infinie d'une suite géométrique convergente", a:"S∞ = u₁ / (1−r)   si |r| < 1"},
+    {q:"Dérivée de sin(x) et cos(x)", a:"d/dx[sin x] = cos x\nd/dx[cos x] = −sin x"},
+    {q:"Règle du produit pour les dérivées", a:"(f·g)' = f'·g + f·g'"},
+    {q:"Formule de l'intégrale de xⁿ", a:"∫xⁿ dx = xⁿ⁺¹/(n+1) + C   (n ≠ −1)"},
+    {q:"Formule de la loi binomiale B(n,p)", a:"P(X=k) = C(n,k) · pᵏ · (1−p)ⁿ⁻ᵏ\nE(X) = np"},
+    {q:"Règle des cosinus", a:"c² = a² + b² − 2ab·cos(C)"},
+    {q:"Aire d'un triangle avec deux côtés et un angle", a:"A = ½ · a · b · sin(C)"}
+  ],
+  ses: [
+    {q:"Qu'est-ce que la rétroaction positive ?", a:"Une rétroaction qui amplifie le changement initial. Ex: fonte glaces → moins d'albédo → plus de chaleur → plus de fonte"},
+    {q:"Définition de la résilience en écologie", a:"Capacité d'un système à revenir à son état d'équilibre après une perturbation"},
+    {q:"Formule de l'indice de Simpson", a:"D = 1 − Σ(n/N)²\nPlus D est proche de 1, plus la biodiversité est élevée"},
+    {q:"Qu'est-ce que l'efficacité écologique ?", a:"~10% de l'énergie est transférée d'un niveau trophique au suivant (règle des 10%)"},
+    {q:"Différence entre succession primaire et secondaire", a:"Primaire : colonisation d'un milieu vierge (roche nue)\nSecondaire : recolonisation après perturbation (sol déjà présent)"},
+    {q:"Définir le concept d'empreinte écologique", a:"Surface de terre/mer biologiquement productive nécessaire pour subvenir aux besoins d'une population et absorber ses déchets"},
+    {q:"Qu'est-ce que l'albédo ?", a:"La proportion de rayonnement solaire réfléchi par une surface. La glace a un albédo élevé, l'océan un albédo faible."},
+    {q:"Différence entre atténuation et adaptation au changement climatique", a:"Atténuation = réduire les causes (émissions GES)\nAdaptation = s'ajuster aux effets déjà présents"}
+  ],
+  fran: [
+    {q:"Qu'est-ce qu'une analepse ?", a:"Retour en arrière dans le récit (flashback). Rompt la chronologie pour évoquer le passé."},
+    {q:"Définir la focalisation interne", a:"Le narrateur ne sait que ce que sait un personnage (le récit est limité à son point de vue)"},
+    {q:"Qu'est-ce qu'une métaphore ?", a:"Figure de style qui établit une comparaison implicite (sans 'comme'). Ex: 'La vie est un voyage'"},
+    {q:"Différence entre ironie et sarcasme", a:"L'ironie dit le contraire de ce qu'on pense, à titre ludique. Le sarcasme est une ironie blessante ou moqueuse."},
+    {q:"Qu'est-ce qu'une anaphore ?", a:"Répétition d'un mot ou groupe de mots au début de plusieurs phrases/vers successifs. Effet : insistance, rythme."},
+    {q:"Définir le registre tragique", a:"Registre qui met en scène la souffrance humaine face au destin, souvent avec une issue fatale. Suscite la pitié et la terreur."},
+    {q:"Qu'est-ce que la focalisation externe ?", a:"Le narrateur sait moins que le personnage — il décrit uniquement ce qui est observable de l'extérieur, sans accéder aux pensées."},
+    {q:"Définir l'intertextualité", a:"Relation entre un texte et d'autres textes qu'il cite, imite ou transforme. Montre comment les œuvres dialoguent entre elles."}
+  ],
+  eng: [
+    {q:"What is a 'global issue' in English B HL?", a:"A concern transcending national boundaries with wide-reaching impact, explored through different perspectives (e.g. climate change, identity, inequality)"},
+    {q:"Name the 5 core themes of English B", a:"1. Identities\n2. Experiences\n3. Human Ingenuity\n4. Social Organisation\n5. Sharing the Planet"},
+    {q:"What is the purpose of the Individual Oral (IO)?", a:"To explore how a global issue is presented in one non-literary extract and one literary work through a 15-minute structured oral presentation and discussion"},
+    {q:"What is 'register' in language?", a:"The level of formality appropriate to a specific context and audience (formal, informal, neutral, technical, etc.)"},
+    {q:"What distinguishes HL from SL in English B?", a:"HL students study 2 literary works and have an additional literary essay section in Paper 2. SL has no literary component."},
+    {q:"What is Paper 1 in English B?", a:"A reading comprehension paper with 3 texts and various question types (T/F/Not given, multiple choice, short answer). 1h15, 40 marks."}
+  ],
+  hist: [
+    {q:"Qu'est-ce que la doctrine Truman (1947) ?", a:"Politique américaine d'endiguement : les USA s'engagent à soutenir tout peuple menacé par le communisme ou la domination extérieure"},
+    {q:"Qu'est-ce que le Plan Marshall (1948) ?", a:"Programme d'aide économique américain pour reconstruire l'Europe de l'Ouest afin de prévenir l'expansion du communisme"},
+    {q:"Qu'est-ce que l'OPCVL en Histoire IB ?", a:"Méthode d'analyse de sources :\nOrigine — Purpose — Contenu — Valeur — Limite"},
+    {q:"Qu'est-ce que la crise des missiles de Cuba (1962) ?", a:"Confrontation USA/URSS après la découverte de missiles soviétiques à Cuba. Risque de guerre nucléaire. Résolu par négociation secrète."},
+    {q:"Quelles sont les phases de la Guerre froide ?", a:"1945-1953 : Début (Yalta, Truman, Berlin)\n1953-1962 : Dégel relatif\n1962-1979 : Détente\n1979-1991 : Regain de tension + effondrement URSS"},
+    {q:"Qu'est-ce que la doctrine Brejnev ?", a:"L'URSS se réserve le droit d'intervenir dans tout pays socialiste dont le régime est menacé (justification de l'invasion de la Tchécoslovaquie en 1968)"},
+    {q:"Comment rédiger une introduction efficace en Paper 2 Histoire ?", a:"1. Contextualisation historique\n2. Définition des termes clés\n3. Thèse claire (prise de position)\n4. Annonce du plan"},
+    {q:"Qu'est-ce que la politique de 'containment' (endiguement) ?", a:"Stratégie américaine visant à empêcher l'expansion soviétique/communiste sans pour autant chercher à renverser les régimes déjà en place"}
+  ],
+  bm: [
+    {q:"Quelle est la différence entre bénéfice brut et bénéfice net ?", a:"Bénéfice brut = CA − Coût des ventes (COGS)\nBénéfice net = Bénéfice brut − Charges d'exploitation"},
+    {q:"Quels sont les 4P du marketing mix ?", a:"Produit — Prix — Place (distribution) — Promotion\n(Pour services: +Personnes, Processus, Preuves physiques = 7P)"},
+    {q:"Décrire la théorie de Maslow", a:"Hiérarchie des besoins en 5 niveaux:\n1. Physiologiques\n2. Sécurité\n3. Appartenance\n4. Estime\n5. Réalisation de soi"},
+    {q:"Qu'est-ce que le seuil de rentabilité (break-even) ?", a:"Niveau de production/vente où CT = CA (ni profit ni perte)\nFormule: Q = Coûts fixes / (Prix − Coût variable unitaire)"},
+    {q:"Différence entre leadership autocratique et démocratique", a:"Autocratique : décisions prises seul, peu de délégation, contrôle strict\nDémocratique : décisions participatives, délégation, consultation des employés"},
+    {q:"Qu'est-ce que la matrice BCG ?", a:"Classe les produits selon part de marché relative et taux de croissance:\n• Vedettes (étoiles)\n• Vaches à lait\n• Dilemmes (points d'interrogation)\n• Poids morts (chiens)"},
+    {q:"Définir les parties prenantes (stakeholders)", a:"Individus ou groupes affectés par ou pouvant affecter les activités d'une entreprise : actionnaires, employés, clients, fournisseurs, communauté, gouvernement"},
+    {q:"Qu'est-ce que le Just-In-Time (JIT) ?", a:"Méthode de gestion des stocks qui vise à recevoir les matières premières exactement quand elles sont nécessaires, réduisant les coûts de stockage"}
+  ]
+};
+
+let currentCard = {};
+
+function flipCard(subject) {
+  const card = document.getElementById('flashcard-'+subject);
+  card.classList.toggle('flipped');
+}
+
+function nextCard(subject) {
+  if(currentCard[subject] === undefined) currentCard[subject] = 0;
+  const data = flashcardData[subject];
+  currentCard[subject] = (currentCard[subject] + 1) % data.length;
+  updateCard(subject);
+}
+
+function prevCard(subject) {
+  if(currentCard[subject] === undefined) currentCard[subject] = 0;
+  const data = flashcardData[subject];
+  currentCard[subject] = (currentCard[subject] - 1 + data.length) % data.length;
+  updateCard(subject);
+}
+
+function updateCard(subject) {
+  const data = flashcardData[subject];
+  const idx = currentCard[subject] || 0;
+  document.getElementById('fc-'+subject+'-q').textContent = data[idx].q;
+  document.getElementById('fc-'+subject+'-a').textContent = data[idx].a;
+  document.getElementById('fc-'+subject+'-counter').textContent = (idx+1)+' / '+data.length;
+  const card = document.getElementById('flashcard-'+subject);
+  card.classList.remove('flipped');
+}
+
+// ══ TIMER ══
+let timerInterval = null;
+let timerSeconds = 25*60;
+let timerTotal = 25*60;
+let timerRunning = false;
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSeconds/60);
+  const s = timerSeconds%60;
+  document.getElementById('timer-display').textContent =
+    String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  const pct = (timerSeconds/timerTotal)*100;
+  document.getElementById('timer-progress').style.width = pct+'%';
+}
+
+function toggleTimer() {
+  if(timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('timer-btn').textContent = '▶ Continuer';
+  } else {
+    timerRunning = true;
+    document.getElementById('timer-btn').textContent = '⏸ Pause';
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      if(timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timer-btn').textContent = '▶ Démarrer';
+        document.getElementById('timer-display').textContent = '00:00';
+        alert('⏱ Timer terminé ! Prends une pause bien méritée 🎉');
+      }
+      updateTimerDisplay();
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = timerTotal;
+  document.getElementById('timer-btn').textContent = '▶ Démarrer';
+  updateTimerDisplay();
+}
+
+function setTimer(minutes, label) {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = minutes * 60;
+  timerTotal = minutes * 60;
+  document.getElementById('timer-mode').textContent = label;
+  document.getElementById('timer-btn').textContent = '▶ Démarrer';
+  updateTimerDisplay();
+}
+
+// ══ CHECKLIST ══
+let tasks = [
+  {text:'Réviser formules Math P1', done:false},
+  {text:'Faire 1 past paper SES', done:false},
+  {text:'Relire notes Histoire Guerre froide', done:false}
+];
+
+function renderChecklist() {
+  const container = document.getElementById('checklist');
+  container.innerHTML = tasks.map((t,i) => `
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+      <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})" style="width:16px;height:16px;cursor:pointer;accent-color:var(--green)">
+      <span style="font-size:13px;color:${t.done?'var(--text-muted)':'var(--text)'};text-decoration:${t.done?'line-through':'none'};flex:1">${t.text}</span>
+      <button onclick="removeTask(${i})" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px;padding:0 4px">×</button>
+    </div>
+  `).join('');
+}
+
+function toggleTask(i) { tasks[i].done = !tasks[i].done; renderChecklist(); }
+function removeTask(i) { tasks.splice(i,1); renderChecklist(); }
+function addTask() {
+  const input = document.getElementById('new-task');
+  if(input.value.trim()) {
+    tasks.push({text:input.value.trim(), done:false});
+    input.value = '';
+    renderChecklist();
+  }
+}
+
+// ══ CONFIDENCE BARS ══
+const subjects = [
+  {name:'Math AA SL', color:'#3B82F6', val:60},
+  {name:'SES SL', color:'#10B981', val:70},
+  {name:'Français A HL', color:'#EC4899', val:75},
+  {name:'English B HL', color:'#F59E0B', val:80},
+  {name:'Histoire SL', color:'#EF4444', val:65},
+  {name:'Business Mgt HL', color:'#8B5CF6', val:55}
+];
+
+function renderConfidence() {
+  const container = document.getElementById('confidence-bars');
+  if(!container) return;
+  container.innerHTML = subjects.map((s,i) => `
+    <div class="stat-bar">
+      <div class="stat-label">
+        <span>${s.name}</span>
+        <span id="conf-val-${i}">${s.val}%</span>
+      </div>
+      <input type="range" min="0" max="100" value="${s.val}"
+        oninput="updateConf(${i},this.value)"
+        style="width:100%;accent-color:${s.color};margin-bottom:4px;cursor:pointer">
+    </div>
+  `).join('');
+}
+
+function updateConf(i, val) {
+  subjects[i].val = val;
+  document.getElementById('conf-val-'+i).textContent = val+'%';
+}
+
+// Init
+renderChecklist();
+setTimeout(renderConfidence, 100);
+
+// Render home quizzes on demand
+document.querySelectorAll('.tab').forEach(tab => {
+  const onclick = tab.getAttribute('onclick');
+  if(onclick) {
+    const match = onclick.match(/'([^']+)','([^']+)'/);
+    if(match && match[2] === 'pratique') {
+      tab.setAttribute('onclick', `showTab('${match[1]}','pratique');renderQuiz('${match[1]}')`);
+    }
+  }
+});
+</script>
+</body>
+</html>
